@@ -1,0 +1,4 @@
+-- Jahorina Smart Ski Resort
+-- Amazon Athena SQL queries
+-- Table creation, data quality, business analysis
+-- and final historical + daily dataset integration.
