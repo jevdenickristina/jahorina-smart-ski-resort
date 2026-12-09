@@ -52,7 +52,5 @@ These are potential benefits of the proposed solution and not real measured impr
 
 ## 6. Expected Outcome
 
-The expected outcome is an automated and reusable data pipeline that integrates operational, weather and holiday information.
-The final dataset can be queried using Amazon Athena to identify demand patterns and support data-driven operational planning
-
-The project is a proof of concept demonstrating how AWS services can be used to address a realistic data integration problem. It is not a system currently deployed or used by Jahorina management.
+The project aims to create an automated pipeline that brings together resort operations, weather and public holiday data in one place. The combined dataset can then be analysed in Amazon Athena to better understand visitor demand and help with daily operational planning.
+Overall, this project demonstrates how AWS services can be used to solve a realistic data integration problem. It was developed as a proof of concept and it is not currently used by Jahorina management.
