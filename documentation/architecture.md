@@ -56,6 +56,9 @@ The architecture was designed to be simple, serverless and relatively inexpensiv
 Using S3 for storage and Lambda for processing avoids the need to maintain a continuously running server. The two-stage process also separates data collection from data transformation, making the pipeline easier to understand and maintain.
 Finally, Athena provides a straightforward way to analyse the processed information and explore patterns in visitor demand.
 
+## 7. Architecture Diagram
+
+```mermaid
 flowchart TD
     A["Daily operational CSV"] --> B["Amazon S3: daily-uploads/"]
     B -->|S3 event notification| C["Lambda 1: Data Ingestion"]
@@ -69,8 +72,7 @@ flowchart TD
     H --> I["Amazon Athena"]
     C -.-> J["Amazon CloudWatch"]
     G -.-> J
-
-
+```
 
 
 
