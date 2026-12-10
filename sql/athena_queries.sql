@@ -1,3 +1,4 @@
+
 ------------------------------------------------
 -- AMAZON ATHENA SQL QUERIES
 ------------------------------------------------
@@ -38,6 +39,7 @@ SELECT
     COUNT(snowfall_sum) AS non_null_snowfall
 FROM jahorina_db.jahorina_daily;
 
+
 -- ------------------------------------------------
 -- 3. WEEKDAY VS WEEKEND ANALYSIS
 -- ------------------------------------------------
@@ -60,6 +62,7 @@ ORDER BY 1;
 -- ------------------------------------------------
 -- 4. PUBLIC HOLIDAY ANALYSIS
 -- ------------------------------------------------
+
 SELECT
     CASE
         WHEN is_public_holiday = 1
@@ -72,6 +75,7 @@ SELECT
 FROM jahorina_db.jahorina_daily
 GROUP BY 1
 ORDER BY 1;
+
 
 -- ------------------------------------------------
 -- 5. SNOWFALL ANALYSIS
@@ -90,6 +94,7 @@ SELECT
 FROM jahorina_db.jahorina_daily
 GROUP BY 1
 ORDER BY 1;
+
 
 -- ------------------------------------------------
 -- 6. OPERATIONAL CAPACITY ANALYSIS
@@ -113,6 +118,7 @@ ORDER BY
         WHEN demand_category = 'Medium demand' THEN 2
         ELSE 3
     END;
+
 
 -- ------------------------------------------------
 -- 7. WEATHER COLLECTION SUCCESS
@@ -162,6 +168,7 @@ SELECT
     ) AS valid_rows_percentage
 FROM jahorina_db.jahorina_daily;
 
+
 -- ------------------------------------------------
 -- 9. OPERATIONAL AND WEATHER DATE MATCHING
 -- ------------------------------------------------
@@ -183,9 +190,39 @@ SELECT
     ) AS date_matching_percentage
 FROM jahorina_db.jahorina_daily;
 
+
 -- ------------------------------------------------
--- 10. HISTORICAL DATA ONLY
+-- 10. CREATE TABLE FOR DAILY UPDATES
 -- ------------------------------------------------
+
+CREATE EXTERNAL TABLE IF NOT EXISTS jahorina_db.jahorina_daily_updates (
+    date STRING,
+    visitors STRING,
+    ski_passes STRING,
+    lift_rides STRING,
+    open_lifts STRING,
+    temperature_2m_mean STRING,
+    snowfall_sum STRING,
+    rain_sum STRING,
+    wind_speed_10m_max STRING,
+    is_public_holiday STRING,
+    holiday_name STRING
+)
+ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
+WITH SERDEPROPERTIES (
+    'separatorChar' = ',',
+    'quoteChar' = '"',
+    'skip.header.line.count' = '1'
+)
+STORED AS TEXTFILE
+LOCATION 's3://jahorina-smart-ski-kj-2026/processed data/daily/'
+TBLPROPERTIES ('has_encrypted_data'='false');
+
+
+-- ------------------------------------------------
+-- 11. HISTORICAL DATA ONLY
+-- ------------------------------------------------
+
 CREATE OR REPLACE VIEW jahorina_db.jahorina_historical_only AS
 
 SELECT *
@@ -195,7 +232,7 @@ WHERE "$path" =
 
 
 -- ------------------------------------------------
--- 11. COMBINE HISTORICAL DATA AND DAILY UPDATES
+-- 12. COMBINE HISTORICAL DATA AND DAILY UPDATES
 -- ------------------------------------------------
 
 CREATE OR REPLACE VIEW jahorina_db.jahorina_all_data AS
@@ -262,7 +299,7 @@ WHERE row_num = 1;
 
 
 -- ------------------------------------------------
--- 12. CHECK THE FINAL COMBINED DATASET
+-- 13. CHECK THE FINAL COMBINED DATASET
 -- ------------------------------------------------
 
 SELECT
@@ -274,7 +311,7 @@ FROM jahorina_db.jahorina_all_data;
 
 
 -- ------------------------------------------------
--- 13. VIEW THE LATEST DAILY OBSERVATIONS
+-- 14. VIEW THE LATEST DAILY OBSERVATIONS
 -- ------------------------------------------------
 
 SELECT
