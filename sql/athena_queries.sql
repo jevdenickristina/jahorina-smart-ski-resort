@@ -1,7 +1,6 @@
--- ============================================
--- JAHORINA SMART SKI RESORT
+------------------------------------------------
 -- AMAZON ATHENA SQL QUERIES
--- ============================================
+------------------------------------------------
 
 -- 1. CREATE EXTERNAL TABLE
 
@@ -39,9 +38,9 @@ SELECT
     COUNT(snowfall_sum) AS non_null_snowfall
 FROM jahorina_db.jahorina_daily;
 
--- ============================================
+-- ------------------------------------------------
 -- 3. WEEKDAY VS WEEKEND ANALYSIS
--- ============================================
+-- ------------------------------------------------
 
 SELECT
     CASE
@@ -58,10 +57,9 @@ GROUP BY 1
 ORDER BY 1;
 
 
--- ============================================
+-- ------------------------------------------------
 -- 4. PUBLIC HOLIDAY ANALYSIS
--- ============================================
-
+-- ------------------------------------------------
 SELECT
     CASE
         WHEN is_public_holiday = 1
@@ -75,10 +73,9 @@ FROM jahorina_db.jahorina_daily
 GROUP BY 1
 ORDER BY 1;
 
-
--- ============================================
+-- ------------------------------------------------
 -- 5. SNOWFALL ANALYSIS
--- ============================================
+-- ------------------------------------------------
 
 SELECT
     CASE
@@ -94,10 +91,9 @@ FROM jahorina_db.jahorina_daily
 GROUP BY 1
 ORDER BY 1;
 
-
--- ============================================
+-- ------------------------------------------------
 -- 6. OPERATIONAL CAPACITY ANALYSIS
--- ============================================
+-- ------------------------------------------------
 
 SELECT
     CASE
@@ -118,9 +114,9 @@ ORDER BY
         ELSE 3
     END;
 
--- ============================================
+-- ------------------------------------------------
 -- 7. WEATHER COLLECTION SUCCESS
--- ============================================
+-- ------------------------------------------------
 
 SELECT
     COUNT(*) AS expected_days,
@@ -135,9 +131,9 @@ SELECT
 FROM jahorina_db.jahorina_daily;
 
 
--- ============================================
+-- ------------------------------------------------
 -- 8. VALID OPERATIONAL ROWS
--- ============================================
+-- ------------------------------------------------
 
 SELECT
     COUNT(*) AS expected_rows,
@@ -166,22 +162,19 @@ SELECT
     ) AS valid_rows_percentage
 FROM jahorina_db.jahorina_daily;
 
-
--- ============================================
+-- ------------------------------------------------
 -- 9. OPERATIONAL AND WEATHER DATE MATCHING
--- ============================================
+-- ------------------------------------------------
 
 SELECT
     COUNT(*) AS operational_dates,
-    COUNT(
-        CASE
+    COUNT(CASE
             WHEN temperature_2m_mean IS NOT NULL
             THEN 1
         END
     ) AS matched_weather_dates,
     ROUND(
-        100.0 * COUNT(
-            CASE
+        100.0 * COUNT(CASE
                 WHEN temperature_2m_mean IS NOT NULL
                 THEN 1
             END
@@ -190,10 +183,9 @@ SELECT
     ) AS date_matching_percentage
 FROM jahorina_db.jahorina_daily;
 
--- ============================================
+-- ------------------------------------------------
 -- 10. HISTORICAL DATA ONLY
--- ============================================
-
+-- ------------------------------------------------
 CREATE OR REPLACE VIEW jahorina_db.jahorina_historical_only AS
 
 SELECT *
@@ -202,9 +194,9 @@ WHERE "$path" =
 's3://jahorina-smart-ski-kj-2026/processed data/jahorina_daily_combined.csv';
 
 
--- ============================================
+-- ------------------------------------------------
 -- 11. COMBINE HISTORICAL DATA AND DAILY UPDATES
--- ============================================
+-- ------------------------------------------------
 
 CREATE OR REPLACE VIEW jahorina_db.jahorina_all_data AS
 
@@ -269,9 +261,9 @@ FROM ranked_data
 WHERE row_num = 1;
 
 
--- ============================================
+-- ------------------------------------------------
 -- 12. CHECK THE FINAL COMBINED DATASET
--- ============================================
+-- ------------------------------------------------
 
 SELECT
     COUNT(*) AS total_records,
@@ -281,9 +273,9 @@ SELECT
 FROM jahorina_db.jahorina_all_data;
 
 
--- ============================================
+-- ------------------------------------------------
 -- 13. VIEW THE LATEST DAILY OBSERVATIONS
--- ============================================
+-- ------------------------------------------------
 
 SELECT
     date,
