@@ -9,7 +9,7 @@ The analysis focuses on four areas:
 - Public holiday visitor demand
 - The relationship between snowfall and visitor numbers
 - Visitor demand and operational activity
-- 
+
 The analysis uses the original historical dataset of 121 synthetic daily observations, covering period from 01.12.2025. to 31.03.2026.
 
 ## 2. Weekday vs. Weekend Analysis
