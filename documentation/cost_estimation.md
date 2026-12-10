@@ -38,7 +38,7 @@ The actual cost may change depending on the amount of data stored, the number of
 
 ## 5. Conclusion
 
-The project is expected to have very low costs. S3, Lambda and Athena are good choices for a small project like this because they keep costs low and do not require expensive infrastructure.t requiring a large infrastructure budget.
+The project is expected to have very low costs. S3, Lambda and Athena are good choices for a small project like this because they keep costs low and do not require expensive infrastructure.
 
 
 
