@@ -54,5 +54,24 @@ As a result, the same workflow can be repeated whenever new daily operational da
 The architecture was designed to be simple, serverless and relatively inexpensive to run.
 
 Using S3 for storage and Lambda for processing avoids the need to maintain a continuously running server. The two-stage process also separates data collection from data transformation, making the pipeline easier to understand and maintain.
-
 Finally, Athena provides a straightforward way to analyse the processed information and explore patterns in visitor demand.
+
+flowchart TD
+    A["Daily operational CSV"] --> B["Amazon S3: daily-uploads/"]
+    B -->|S3 event notification| C["Lambda 1: Data Ingestion"]
+    C --> D["Open-Meteo API"]
+    C --> E["Nager.Date API"]
+    D --> C
+    E --> C
+    C --> F["Amazon S3: api-uploads/"]
+    F -->|S3 event notification| G["Lambda 2: Data Transformation"]
+    G --> H["Amazon S3: processed data/daily/"]
+    H --> I["Amazon Athena"]
+    C -.-> J["Amazon CloudWatch"]
+    G -.-> J
+
+
+
+
+
+
