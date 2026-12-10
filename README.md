@@ -12,19 +12,23 @@ Visitor numbers at ski resort can change depending on weekends, weather conditio
 This makes daily planning more difficult, especially when it comes to staffing, lift operations and other resources.
 The project aims to bring these different types of information together so that resort management could better understand visitor demand and make more informed operational decisions.
 
-## 3. Data Sources
+## 3. Data Sources and Project Resources
 
 The project uses three data sources:
-| Data source | Description | Format |
-|---|---|---|
-| Resort operational data | Synthetic daily visitor numbers, ski passes, lift rides and open lifts | CSV |
-| Open-Meteo API | Daily weather information, including temperature, snowfall, rain and wind | JSON |
-| Nager.Date API | Public holiday information for Bosnia and Herzegovina, including Republic of Srpska holidays | JSON |
 
-The operational dataset contains 121 daily observations covering period from 01.12.2025. to 31.03.2026.
+| Data source | Data owner | Description | Format | Access method |
+|---|---|---|---|---|
+| Resort operational data | Created for this project | Synthetic daily visitor numbers, ski passes, lift rides and open lifts | CSV | Manual upload to Amazon S3 |
+| Open-Meteo API | Open-Meteo | Daily temperature, snowfall, rain and wind information | JSON | Public API request |
+| Nager.Date API | Nager.Date | Public holidays in Bosnia and Herzegovina, including relevant Republic of Srpska holidays | JSON | Public API request |
+
+The operational dataset contains 121 daily observations covering the period from 01.12.2025 to 31.03.2026.
 
 Since real historical operational data was not available, these values were created for demonstration purposes. Weather and public holiday information were collected from external APIs.
-All three sources are connected using the date column.
+
+All three sources are connected using the date column. The external APIs are accessed through public endpoints whenever a new operational CSV file is uploaded. Their published terms of use and request limits should be respected.
+
+The project uses small CSV and JSON files and does not include personal or sensitive visitor information.
 
 ## 4. AWS Architecture and Services
 
