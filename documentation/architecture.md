@@ -49,14 +49,30 @@ An important part of the solution is that the two Lambda functions are connected
 This means that the pipeline does not need to be started manually every time new data arrives. Uploading a new operational CSV starts the ingestion process and the creation of the API JSON file starts the transformation process.
 As a result, the same workflow can be repeated whenever new daily operational data becomes available.
 
-## 6. Architecture Benefits
+## 6. Architecture Design Choices
 
-The architecture was designed to be simple, serverless and relatively inexpensive to run.
+Three main design choices were made for this project:
+
+**Data Lake**
+
+Amazon S3 was selected as the main storage because it can store different types of data, including CSV and JSON files, in one central location. This makes it suitable for combining information from different sources.
+
+**Batch Processing**
+
+The project uses batch processing because data is collected and processed when a new daily operational CSV file is uploaded. Continuous real-time processing is not necessary for this use case.
+
+**Serverless Architecture**
+
+The project uses a serverless architecture, where AWS manages the infrastructure and processing runs automatically when new data is uploaded. Lambda functions run only when triggered, so there is no need to manage continuously running servers.
+
+## 7. Architecture Benefits
+
+The architecture was designed to be simple, flexible and relatively inexpensive to run.
 
 Using S3 for storage and Lambda for processing avoids the need to maintain a continuously running server. The two-stage process also separates data collection from data transformation, making the pipeline easier to understand and maintain.
-Finally, Athena provides a straightforward way to analyse the processed information and explore patterns in visitor demand.
 
-## 7. Architecture Diagram
+Finally, Athena provides a straightforward way to analyse the processed information and explore patterns in visitor demand.
+## 8. Architecture Diagram
 
 ```mermaid
 flowchart TD
