@@ -35,7 +35,7 @@ The main AWS services are:
 - **AWS Lambda:** Two functions automatically collect external data and combine the different sources.
 - **Amazon Athena:** Runs SQL queries directly on the data stored in S3.
 - **Amazon CloudWatch:** Provides logs and monitoring for the Lambda functions.
-- 
+  
 The project was made in the AWS US East (N. Virginia) region.
 
 ### How the pipeline works?
